@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shield-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+        <span>PhishGuard</span>
+      </div>
+      <div class="status-indicator">
+        <span class="dot"></span>
+        <span class="status-text">System Active</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="analysis-card" id="analysis-card">
+        <div class="scanning-state" id="scanning-state">
+          <div class="spinner"></div>
+          <p>Analyzing current page...</p>
+        </div>
+
+        <div class="result-state hidden" id="result-state">
+          <div class="risk-badge" id="risk-badge">
+            <span id="risk-level">SAFE</span>
+            <span id="risk-score">10/100</span>
+          </div>
+          
+          <h2 id="page-url" class="truncate">https://example.com</h2>
+          
+          <div class="reasons-list" id="reasons-list">
+            <!-- Reasons will be injected here -->
+          </div>
+
+          <div class="details-grid" id="details-grid">
+            <!-- Details will be injected here -->
+          </div>
+        </div>
+      </section>
+
+      <div class="action-footer">
+        <button id="scan-btn" class="primary-btn">Manual Scan</button>
+        <p class="footer-note">Educational Tool by PhishGuard</p>
+      </div>
+    </main>
+  </div>
+  <script src="scripts/detector.js"></script>
+  <script src="scripts/popup.js"></script>
+</body>
+</html>
